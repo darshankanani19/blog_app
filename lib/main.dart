@@ -1,10 +1,12 @@
-// import 'package:blog_app/core/provider/authProvider.dart';
+// import 'package:blog_app/core/provider/auth_provider.dart';
 import 'dart:io';
 
-import 'package:blog_app/core/provider/postProvider.dart';
-import 'package:blog_app/core/provider/userProvider.dart';
-import 'package:blog_app/core/router/Route.dart';
-import 'package:blog_app/utils/string/routeName.dart';
+import 'package:blog_app/core/provider/auth_provider.dart';
+import 'package:blog_app/core/provider/post_provider.dart';
+import 'package:blog_app/core/provider/screen_provider.dart';
+import 'package:blog_app/core/provider/user_provider.dart';
+import 'package:blog_app/core/router/router_app.dart';
+import 'package:blog_app/utils/string/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -22,7 +24,8 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => PostProvider()),
-        // ChangeNotifierProvider(create: (_) => Authprovider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => ScreenProvider()),
       ],
       child: const MyApp(),
     ),

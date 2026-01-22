@@ -1,4 +1,4 @@
-import 'package:blog_app/core/model/geoModel.dart';
+import 'package:blog_app/core/model/geo_model.dart';
 
 class AddressModel {
   final String street;

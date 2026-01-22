@@ -1,6 +1,6 @@
-import 'package:blog_app/core/provider/postProvider.dart';
-import 'package:blog_app/module/homeScreen/widget/postCard.dart';
-import 'package:blog_app/utils/string/routeName.dart';
+import 'package:blog_app/core/provider/post_provider.dart';
+import 'package:blog_app/module/homeScreen/widget/post_card.dart';
+import 'package:blog_app/utils/string/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -37,11 +37,21 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: provider.posts.isEmpty
           ? const Center(child: CircularProgressIndicator())
-          : ListView.builder(
-              itemCount: provider.posts.length,
-              itemBuilder: (context, index) {
-                return PostCard(post: provider.posts[index]);
+          : RefreshIndicator(
+              onRefresh: () async {
+                print("refreshing");
+                await Provider.of<PostProvider>(
+                  context,
+                  listen: false,
+                ).loadPosts();
+                print("refresh successfully");
               },
+              child: ListView.builder(
+                itemCount: provider.posts.length,
+                itemBuilder: (context, index) {
+                  return PostCard(post: provider.posts[index]);
+                },
+              ),
             ),
     );
   }

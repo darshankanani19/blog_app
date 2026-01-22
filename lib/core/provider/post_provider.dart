@@ -1,11 +1,10 @@
-import 'package:blog_app/core/Service/postService.dart';
-import 'package:blog_app/core/model/postCommentModel.dart';
-import 'package:blog_app/core/storage/sqlLiteService.dart';
+import 'package:blog_app/core/Service/post_service.dart';
+import 'package:blog_app/core/model/post_comment_model.dart';
+import 'package:blog_app/core/storage/sql_lite_service.dart';
 import 'package:flutter/material.dart';
-import 'package:blog_app/core/model/postModel.dart';
+import 'package:blog_app/core/model/post_model.dart';
 
 class PostProvider extends ChangeNotifier {
-  List<PostModel> _favorites = [];
   List<PostCommentModel> _comments = [];
 
   List<PostCommentModel> get comments => _comments;
@@ -24,23 +23,18 @@ class PostProvider extends ChangeNotifier {
   /// Load once only
   Future<void> loadPosts() async {
     if (_loaded) return;
-
     isLoading = true;
     notifyListeners();
-
     _posts = await _service.getAllPost();
     _favoriteIds = await DatabaseHelper.getFavorites();
-
     for (var post in _posts) {
       post.isFavorite = _favoriteIds.contains(post.id);
     }
-
     _loaded = true;
     isLoading = false;
     notifyListeners();
   }
 
-  /// Toggle favorite globally
   Future<void> toggleFavorite(int postId) async {
     final index = _posts.indexWhere((p) => p.id == postId);
     if (index == -1) return;
@@ -55,7 +49,7 @@ class PostProvider extends ChangeNotifier {
       post.isFavorite = true;
     }
 
-    notifyListeners(); // 🔥 updates all screens
+    notifyListeners();
   }
 
   Future<void> getComments(int postId) async {

@@ -1,21 +1,25 @@
-import 'package:blog_app/core/model/userModel.dart';
 import 'package:blog_app/core/model/users_model.dart';
-import 'package:blog_app/core/storage/sqlLiteService.dart';
+import 'package:blog_app/core/storage/sql_lite_service.dart';
 import 'package:flutter/material.dart';
-import 'package:blog_app/core/Service/userService.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserProvider extends ChangeNotifier {
-  UserService _userService = UserService();
-  List<UserModel> _users = [];
-  List<UserModel> get users => _users;
-  Future<void> getAllUser() async {
-    _users = await _userService.getAllUser();
+  UsersModel? user;
+
+  Future<void> getUser(String id) async {
+    user = await getUserFromDatabase(id);
     notifyListeners();
   }
 
-  Future<UserModel> getUser(int id) async {
-    return await _userService.getUser(id);
+  Future<void> currentUser() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    final userId = prefs.getInt('userId');
+    if (userId == null) return;
+    user = await getUserFromDatabase(userId.toString());
+    notifyListeners();
   }
 
-  // data base user
+  Future<UsersModel> getUserFromDatabase(String id) async {
+    return await DatabaseHelper.getUserModel(id);
+  }
 }

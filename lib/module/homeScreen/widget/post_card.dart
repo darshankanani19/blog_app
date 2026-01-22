@@ -1,7 +1,6 @@
-import 'package:blog_app/core/model/postModel.dart';
-import 'package:blog_app/core/model/userModel.dart';
-import 'package:blog_app/core/provider/postProvider.dart';
-import 'package:blog_app/utils/string/routeName.dart';
+import 'package:blog_app/core/model/post_model.dart';
+import 'package:blog_app/core/provider/post_provider.dart';
+import 'package:blog_app/utils/string/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

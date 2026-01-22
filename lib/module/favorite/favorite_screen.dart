@@ -1,6 +1,5 @@
-import 'package:blog_app/core/model/postModel.dart';
-import 'package:blog_app/core/provider/postProvider.dart';
-import 'package:blog_app/module/homeScreen/widget/postCard.dart';
+import 'package:blog_app/core/provider/post_provider.dart';
+import 'package:blog_app/module/homeScreen/widget/post_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

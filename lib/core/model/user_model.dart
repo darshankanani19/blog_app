@@ -1,6 +1,5 @@
 import 'package:blog_app/core/model/address_model.dart';
-import 'package:blog_app/core/model/companyModel.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:blog_app/core/model/company_model.dart';
 
 class UserModel {
   final int id;
