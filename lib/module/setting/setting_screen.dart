@@ -11,26 +11,49 @@ class SettingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Settings")),
-      body: ListView(
-        children: [
-          settingMenuCard(
-            icon: Icons.person,
-            title: "Profile",
-            onTap: () {
-              Provider.of<UserProvider>(context, listen: false).currentUser();
-              Navigator.pushNamed(context, RouteName.profile);
-            },
-          ),
-          settingMenuCard(
-            icon: Icons.logout,
-            title: "Logout",
-            onTap: () {
-              context.read<AuthProvider>().logout();
-              Navigator.pushNamed(context, RouteName.initial);
-            },
-          ),
-        ],
+      appBar: AppBar(title: const Text("Settings"),
+      automaticallyImplyLeading: false,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ListView(
+          children: [
+            SizedBox(
+              height: 36,
+            ),
+            SettingMenuCard(
+              icon: Icons.person,
+              title: "Profile",
+              onTap: () {
+                Provider.of<UserProvider>(context, listen: false).currentUser();
+                Navigator.pushNamed(context, RouteName.profile);
+              },
+            ),
+            SizedBox(
+              height: 8,
+            ),
+
+            SettingMenuCard(
+              icon: Icons.favorite,
+              title: "Favorite",
+              onTap: () {
+                Provider.of<UserProvider>(context, listen: false).currentUser();
+                Navigator.pushNamed(context, RouteName.favorite);
+              },
+            ),
+            SizedBox(
+              height: 8,
+            ),
+
+            SettingMenuCard(
+              icon: Icons.logout,
+              title: "Logout",
+              onTap: () {
+                context.read<AuthProvider>().logout();
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

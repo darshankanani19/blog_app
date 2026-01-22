@@ -1,6 +1,5 @@
 import 'package:blog_app/core/provider/post_provider.dart';
-import 'package:blog_app/module/homeScreen/widget/post_card.dart';
-import 'package:blog_app/utils/string/route_name.dart';
+import 'package:blog_app/utils/widget/post_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -26,15 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final provider = Provider.of<PostProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Home Screen"),
-        leading: IconButton(
-          icon: const Icon(Icons.favorite),
-          onPressed: () {
-            Navigator.pushNamed(context, RouteName.favorite);
-          },
-        ),
-      ),
+      appBar: AppBar(title: const Text("Home Screen"),automaticallyImplyLeading: false,),
       body: provider.posts.isEmpty
           ? const Center(child: CircularProgressIndicator())
           : RefreshIndicator(
@@ -46,7 +37,18 @@ class _HomeScreenState extends State<HomeScreen> {
                 ).loadPosts();
                 print("refresh successfully");
               },
-              child: ListView.builder(
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: (
+                    MediaQuery.of(context).size.width < 300
+                      ? 1
+                      :
+                    MediaQuery.of(context).size.width < 600
+                      ? 2
+                      : MediaQuery.of(context).size.width > 900
+                      ? 5
+                      : 3),
+                ),
                 itemCount: provider.posts.length,
                 itemBuilder: (context, index) {
                   return PostCard(post: provider.posts[index]);

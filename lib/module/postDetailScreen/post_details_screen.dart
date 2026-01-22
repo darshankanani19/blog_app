@@ -1,6 +1,6 @@
 import 'package:blog_app/core/model/post_model.dart';
 import 'package:blog_app/core/provider/post_provider.dart';
-import 'package:blog_app/module/homeScreen/widget/post_card.dart';
+import 'package:blog_app/module/postDetailScreen/widgets/post_details_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -38,7 +38,7 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
-                Card(child: PostCard(post: widget.post)),
+                Card(child: PostDetailsCard(post: widget.post)),
 
                 const SizedBox(height: 16),
 

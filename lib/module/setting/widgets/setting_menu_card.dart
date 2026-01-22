@@ -1,18 +1,27 @@
 import 'package:flutter/material.dart';
 
-Widget settingMenuCard({
-  required IconData icon,
-  required String title,
-  required VoidCallback onTap,
-}) {
-  return InkWell(
+// ignore: must_be_immutable
+class SettingMenuCard extends StatelessWidget {
+  IconData? icon;
+  String? title;
+  VoidCallback? onTap;
+  SettingMenuCard({super.key,  required this.icon,
+   this.title,
+  required this.onTap,});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
     onTap: onTap,
     child: Card(
-      child: ListTile(
-        leading: Icon(icon),
-        title: Text(title),
-        trailing: Icon(Icons.arrow_forward),
+      child: SizedBox(
+        child: ListTile(
+          leading: Icon(icon),
+          title: Text(title??""),
+          trailing: Icon(Icons.arrow_forward),
+        ),
       ),
     ),
   );
+  }
 }

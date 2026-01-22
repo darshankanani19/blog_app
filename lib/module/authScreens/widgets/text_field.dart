@@ -1,23 +1,32 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-Widget TextFieldWidget({
+Widget textFieldWidget({
   required String title,
   required TextEditingController controller,
   required String hintText,
   required Function validation,
+  IconData? icon,
+  bool autoFocus=false
 }) {
-  return Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(title),
-      SizedBox(height: 16),
-      TextFormField(
-        controller: controller,
-        validator: (value) => validation(value),
-        decoration: InputDecoration(hintText: hintText),
-      ),
-    ],
+  return Padding(
+    padding: const EdgeInsets.only(left: 18,right: 18),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title,style: TextStyle(color: Colors.black,fontSize: 18,fontWeight: FontWeight.bold,),),
+        SizedBox(height: 4),
+        TextFormField(
+          autofocus: autoFocus,
+          controller: controller,
+          validator: (value) => validation(value),
+          decoration: InputDecoration(hintText: hintText,
+          icon: Icon(icon,size: 18,color: Colors.blueGrey),
+
+
+          ),
+        ),
+      ],
+    ),
   );
 }
