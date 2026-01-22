@@ -1,4 +1,6 @@
 import 'package:blog_app/core/model/userModel.dart';
+import 'package:blog_app/core/model/users_model.dart';
+import 'package:blog_app/core/storage/sqlLiteService.dart';
 import 'package:flutter/material.dart';
 import 'package:blog_app/core/Service/userService.dart';
 
@@ -14,4 +16,6 @@ class UserProvider extends ChangeNotifier {
   Future<UserModel> getUser(int id) async {
     return await _userService.getUser(id);
   }
+
+  // data base user
 }

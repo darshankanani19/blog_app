@@ -19,7 +19,12 @@ class PostModel {
     body: json["body"],
   );
 
-  toJson() => {"userId": UserId, "id": id, "title": title, "body": body};
+  Map<String, dynamic> toJson() => {
+    'userId': UserId,
+    'id': id,
+    'title': title,
+    'body': body,
+  };
 
   PostModel copyWith({int? UserId, int? id, String? title, String? body}) =>
       PostModel(

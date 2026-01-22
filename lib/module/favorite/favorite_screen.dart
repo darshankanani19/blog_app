@@ -13,12 +13,6 @@ class FavoriteScreen extends StatefulWidget {
 
 class _FavoriteScreenState extends State<FavoriteScreen> {
   @override
-  void initState() {
-    super.initState();
-    Provider.of<PostProvider>(context, listen: false).getFavorites();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final provider = Provider.of<PostProvider>(context);
 

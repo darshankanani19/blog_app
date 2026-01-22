@@ -15,7 +15,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    Provider.of<PostProvider>(context, listen: false).getAllPost();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<PostProvider>(context, listen: false).loadPosts();
+    });
   }
 
   @override

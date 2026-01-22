@@ -1,5 +1,6 @@
 import 'package:blog_app/core/model/postModel.dart';
 import 'package:blog_app/core/provider/postProvider.dart';
+import 'package:blog_app/module/homeScreen/widget/postCard.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -37,15 +38,7 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
           : ListView(
               padding: const EdgeInsets.all(12),
               children: [
-                Card(
-                  child: ListTile(
-                    title: Text(widget.post.title),
-                    subtitle: Text(widget.post.body),
-                    leading: CircleAvatar(
-                      child: Text(widget.post.id.toString()),
-                    ),
-                  ),
-                ),
+                Card(child: PostCard(post: widget.post)),
 
                 const SizedBox(height: 16),
 
