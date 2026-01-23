@@ -33,7 +33,7 @@ class UserModel {
     company: CompanyModel.fromJson(json["company"]),
   );
 
-  toJson() => {
+  Map<String, Object> toJson() => {
     "id": id,
     "name": name,
     "username": username,

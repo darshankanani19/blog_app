@@ -1,9 +1,9 @@
 import 'package:blog_app/core/model/post_model.dart';
 import 'package:blog_app/module/authScreens/screens/login_screen.dart';
 import 'package:blog_app/module/authScreens/screens/register_screen.dart';
-import 'package:blog_app/module/favorite/favorite_screen.dart';
-import 'package:blog_app/module/home/home.dart';
-import 'package:blog_app/module/postDetailScreen/post_details_screen.dart';
+import 'package:blog_app/module/favorite/screens/favorite_screen.dart';
+import 'package:blog_app/module/homeNavigator/screens/home_navigator.dart';
+import 'package:blog_app/module/postDetailScreen/screens/post_details_screen.dart';
 import 'package:blog_app/module/profileScreen/screens/profile_screen.dart';
 import 'package:blog_app/utils/string/route_name.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +13,9 @@ class RouterApp {
 
     switch (settings.name) {
       case RouteName.initial:
-        return  MaterialPageRoute(builder: (context) => Home());
+        return  MaterialPageRoute(builder: (context) => HomeNavigator());
       case RouteName.home:
-        return MaterialPageRoute(builder: (context) => Home());
+        return MaterialPageRoute(builder: (context) => HomeNavigator());
       case RouteName.postDetails:
         return MaterialPageRoute(
           builder: (context) =>
@@ -30,7 +30,7 @@ class RouterApp {
       case RouteName.profile:
         return MaterialPageRoute(builder: (context) => ProfileScreen());
       default:
-        return MaterialPageRoute(builder: (context) => Home());
+        return MaterialPageRoute(builder: (context) => HomeNavigator());
     }
   }
 }

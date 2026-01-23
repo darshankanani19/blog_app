@@ -1,20 +1,20 @@
 import 'package:blog_app/core/provider/auth_provider.dart';
 import 'package:blog_app/core/provider/screen_provider.dart';
 import 'package:blog_app/module/authScreens/screens/login_screen.dart';
-import 'package:blog_app/module/favorite/favorite_screen.dart';
-import 'package:blog_app/module/homeScreen/home_screen.dart';
-import 'package:blog_app/module/setting/setting_screen.dart';
+import 'package:blog_app/module/favorite/screens/favorite_screen.dart';
+import 'package:blog_app/module/homeScreen/screens/home_screen.dart';
+import 'package:blog_app/module/setting/screens/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class Home extends StatefulWidget {
-  const Home({Key? key}) : super(key: key);
+class HomeNavigator extends StatefulWidget {
+  const HomeNavigator({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<HomeNavigator> createState() => _HomeNavigatorState();
 }
 
-class _HomeState extends State<Home> {
+class _HomeNavigatorState extends State<HomeNavigator> {
   int initialIndex = 0;
   @override
   void initState() {

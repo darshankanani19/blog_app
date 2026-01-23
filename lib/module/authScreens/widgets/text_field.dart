@@ -6,8 +6,10 @@ Widget textFieldWidget({
   required String hintText,
   required Function validation,
   IconData? icon,
+
   bool autoFocus = false,
   bool secure = false,
+  TextInputType keyboardType = TextInputType.text,
 }) {
   return Padding(
     padding: const EdgeInsets.only(left: 18, right: 18),
@@ -28,6 +30,7 @@ Widget textFieldWidget({
           autofocus: autoFocus,
           controller: controller,
           obscureText: secure,
+          keyboardType: keyboardType,
           validator: (value) => validation(value),
           decoration: InputDecoration(
             hintText: hintText,

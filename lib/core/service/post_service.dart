@@ -27,7 +27,7 @@ class PostService {
     }
     catch (e) {
 
-      print("Printing from databse");
+      print("Printing from Database");
       return await DatabaseHelper.getPosts();
     }
   }

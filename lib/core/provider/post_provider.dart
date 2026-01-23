@@ -73,7 +73,7 @@ class PostProvider extends ChangeNotifier {
     _posts.clear();
     _favoriteIds.clear();
     _comments.clear();
-    _loaded = false;  // Reset the loaded flag so next login will reload posts
+    _loaded = false; 
     notifyListeners();
   }
 }

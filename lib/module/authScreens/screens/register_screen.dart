@@ -80,6 +80,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 icon: Icons.phone,
                                 controller: authProvider.phoneController,
                                 hintText: "Enter Phone",
+                                keyboardType: TextInputType.phone,
                                 validation: AuthProvider.validatePhone,
                               ),
                               SizedBox(height: 12),

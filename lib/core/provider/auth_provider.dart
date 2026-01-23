@@ -13,7 +13,7 @@ class AuthProvider extends ChangeNotifier {
   TextEditingController nameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
 
-  static validateEmail(String email) {
+  static String? validateEmail(String email) {
     if (!RegExp(
       r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
     ).hasMatch(email)) {
@@ -22,21 +22,21 @@ class AuthProvider extends ChangeNotifier {
     return null;
   }
 
-  static validatePassword(String password) {
+  static String? validatePassword(String password) {
     if (!(password.length >= 8)) {
       return "Password must be at least 8 characters";
     }
     return null;
   }
 
-  static validateName(String name) {
+  static String? validateName(String name) {
     if (!name.isNotEmpty) {
       return "Name is required";
     }
     return null;
   }
 
-  static validatePhone(String phone) {
+  static String? validatePhone(String phone) {
     if (!RegExp(r'^\d{10}$').hasMatch(phone)) {
       return "Invalid phone number";
     }
