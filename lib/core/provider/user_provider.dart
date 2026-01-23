@@ -6,8 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 class UserProvider extends ChangeNotifier {
   UsersModel? user;
 
-  Future<void> getUser(String id) async {
-    user = await getUserFromDatabase(id);
+  Future<void> getUserId(String id) async {
+    user = await getUserIdFromDatabase(id);
     notifyListeners();
   }
 
@@ -15,11 +15,11 @@ class UserProvider extends ChangeNotifier {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     final userId = prefs.getInt('userId');
     if (userId == null) return;
-    user = await getUserFromDatabase(userId.toString());
+    user = await getUserIdFromDatabase(userId.toString());
     notifyListeners();
   }
 
-  Future<UsersModel> getUserFromDatabase(String id) async {
-    return await DatabaseHelper.getUserModel(id);
+  Future<UsersModel> getUserIdFromDatabase(String id) async {
+    return await DatabaseHelper.getUserIdModel(id);
   }
 }

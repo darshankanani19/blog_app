@@ -21,7 +21,7 @@ class PostProvider extends ChangeNotifier {
   bool _loaded = false;
 
  Future<void> loadFavorites() async {
-    _favoriteIds = await DatabaseHelper.getFavorites();
+    _favoriteIds = await DatabaseHelper.getFavoriteIds();
     for (var post in _posts) {
       post.isFavorite = _favoriteIds.contains(post.id);
     }
@@ -33,7 +33,7 @@ class PostProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     _posts = await _service.getAllPost();
-    _favoriteIds = await DatabaseHelper.getFavorites();
+    _favoriteIds = await DatabaseHelper.getFavoriteIds();
     for (var post in _posts) {
       post.isFavorite = _favoriteIds.contains(post.id);
     }
@@ -52,7 +52,7 @@ class PostProvider extends ChangeNotifier {
       await DatabaseHelper.deleteFavorite(postId);
       post.isFavorite = false;
     } else {
-      await DatabaseHelper.insertFavorite(postId);
+      await DatabaseHelper.insertFavoriteId(postId);
       post.isFavorite = true;
     }
 

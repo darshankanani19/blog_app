@@ -105,7 +105,7 @@ class DatabaseHelper {
     );
   }
 
-  static Future<List<PostModel>> getPosts() async {
+  static Future<List<PostModel>> getPostList() async {
     final db = await database;
     final List<Map<String, dynamic>> result = await db.query('Posts');
     return result.map((e) => PostModel.fromJson(e)).toList();
@@ -134,7 +134,7 @@ class DatabaseHelper {
     return PostModel.fromJson(result.first);
   }
 
-  static Future<void> insertComment(PostCommentModel comment) async {
+  static Future<void> insertCommentInDb(PostCommentModel comment) async {
     final db = await database;
     await db.insert('Comments', comment.toJson());
   }
@@ -149,7 +149,7 @@ class DatabaseHelper {
     return result.map((e) => PostCommentModel.fromJson(e)).toList();
   }
 
-  static Future<void> insertFavorite(int postId) async {
+  static Future<void> insertFavoriteId(int postId) async {
     final db = await database;
     final sharedPreferences = await SharedPreferences.getInstance();
     final userId = sharedPreferences.getInt('userId');
@@ -157,7 +157,7 @@ class DatabaseHelper {
     await db.insert('Favorites', {'postId': postId, 'userId': userId});
   }
 
-  static Future<List<int>> getFavorites() async {
+  static Future<List<int>> getFavoriteIds() async {
     final db = await database;
     final sharedPreferences = await SharedPreferences.getInstance();
     final userId = sharedPreferences.getInt('userId');
@@ -183,7 +183,7 @@ class DatabaseHelper {
     await db.insert('users', user.toJson());
   }
 
-  static Future<int> getUser(String email, String password) async {
+  static Future<int> getUserId(String email, String password) async {
     final db= await database;
     final List<Map<String, dynamic>> result = await db.query(
       'users',
@@ -194,7 +194,7 @@ class DatabaseHelper {
     return result.first['id'] as int;
   }
 
-  static Future<UsersModel> getUserModel(String id) async {
+  static Future<UsersModel> getUserIdModel(String id) async {
     final db = await database;
     final List<Map<String, dynamic>> result = await db.query(
       'users',

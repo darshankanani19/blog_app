@@ -59,7 +59,7 @@ class AuthProvider extends ChangeNotifier {
     await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
       'userId',
-      (await DatabaseHelper.getUser(
+      (await DatabaseHelper.getUserId(
         emailController.text,
         passwordController.text,
       )),
@@ -109,7 +109,7 @@ class AuthProvider extends ChangeNotifier {
     await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
       'userId',
-      (await DatabaseHelper.getUser(
+      (await DatabaseHelper.getUserId(
         emailController.text,
         passwordController.text,
       )),

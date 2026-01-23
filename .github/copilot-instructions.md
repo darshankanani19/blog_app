@@ -94,7 +94,7 @@ Model copyWith({...}) => Model(...);  // For immutability in updates
 - Singleton: `DatabaseHelper.instance.database`
 - Tables: `Favorites`, `Posts`, `Users` (see `_onCreate` for schema)
 - Cross-platform: `sqflite_common_ffi` for desktop (Windows/Linux/macOS)
-- Always use `DatabaseHelper.getFavorites()` before modifying favorites
+- Always use `DatabaseHelper.getFavoriteIds()` before modifying favorites
 
 ## Project-Specific Conventions
 

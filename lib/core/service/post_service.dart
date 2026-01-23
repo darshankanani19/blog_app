@@ -28,7 +28,7 @@ class PostService {
     catch (e) {
 
       print("Printing from Database");
-      return await DatabaseHelper.getPosts();
+      return await DatabaseHelper.getPostList();
     }
   }
 
@@ -55,7 +55,7 @@ class PostService {
           .toList();
 
       for (var comment in comments) {
-        await DatabaseHelper.insertComment(comment);
+        await DatabaseHelper.insertCommentInDb(comment);
       }
 
       return comments;
