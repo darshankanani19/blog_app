@@ -71,7 +71,11 @@ class DatabaseHelper {
     ''');
   }
 
-  static Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+  static Future<void> _onUpgrade(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
     if (oldVersion < 2) {
       await db.execute('''
         CREATE TABLE IF NOT EXISTS users (
@@ -105,7 +109,7 @@ class DatabaseHelper {
     );
   }
 
-  static Future<List<PostModel>> getPostList() async {
+  static Future<List<PostModel>> getPosts() async {
     final db = await database;
     final List<Map<String, dynamic>> result = await db.query('Posts');
     return result.map((e) => PostModel.fromJson(e)).toList();
@@ -162,7 +166,11 @@ class DatabaseHelper {
     final sharedPreferences = await SharedPreferences.getInstance();
     final userId = sharedPreferences.getInt('userId');
     if (userId == null) return [];
-    final List<Map<String, dynamic>> result = await db.query('Favorites', where: 'userId = ?', whereArgs: [userId]);
+    final List<Map<String, dynamic>> result = await db.query(
+      'Favorites',
+      where: 'userId = ?',
+      whereArgs: [userId],
+    );
     return result.map((e) => e['postId'] as int).toList();
   }
 
@@ -184,7 +192,7 @@ class DatabaseHelper {
   }
 
   static Future<int> getUserId(String email, String password) async {
-    final db= await database;
+    final db = await database;
     final List<Map<String, dynamic>> result = await db.query(
       'users',
       where: 'email = ? AND password = ?',
@@ -216,6 +224,4 @@ class DatabaseHelper {
     );
     return result.isNotEmpty;
   }
-
-
 }

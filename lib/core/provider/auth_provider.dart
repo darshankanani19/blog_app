@@ -77,6 +77,10 @@ class AuthProvider extends ChangeNotifier {
     await storage.clear();
     PostProvider().clearData();
     isLoading = false;
+    emailController.clear();
+    passwordController.clear();
+    nameController.clear();
+    phoneController.clear();
     notifyListeners();
   }
 

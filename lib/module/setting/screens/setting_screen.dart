@@ -35,8 +35,10 @@ class SettingScreen extends StatelessWidget {
               icon: Icons.favorite,
               title: "Favorite",
               onTap: () {
-                Provider.of<ScreenProvider>(context, listen: false).changeIndex(1);
-
+                Provider.of<ScreenProvider>(
+                  context,
+                  listen: false,
+                ).changeIndex(1);
               },
             ),
             SizedBox(height: 8),

@@ -20,7 +20,7 @@ class PostProvider extends ChangeNotifier {
   bool isLoading = false;
   bool _loaded = false;
 
- Future<void> loadFavorites() async {
+  Future<void> loadFavorites() async {
     _favoriteIds = await DatabaseHelper.getFavoriteIds();
     for (var post in _posts) {
       post.isFavorite = _favoriteIds.contains(post.id);
@@ -73,7 +73,7 @@ class PostProvider extends ChangeNotifier {
     _posts.clear();
     _favoriteIds.clear();
     _comments.clear();
-    _loaded = false; 
+    _loaded = false;
     notifyListeners();
   }
 }

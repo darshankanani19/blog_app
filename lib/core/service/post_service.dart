@@ -24,11 +24,9 @@ class PostService {
       }
       print("Printing From Server");
       return posts;
-    }
-    catch (e) {
-
+    } catch (e) {
       print("Printing from Database");
-      return await DatabaseHelper.getPostList();
+      return await DatabaseHelper.getPosts();
     }
   }
 

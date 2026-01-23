@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-Future<Widget> AuthButton({required VoidCallback? onPressed, required String text}) async {
+Future<Widget> authButton({
+  required VoidCallback? onPressed,
+  required String text,
+}) async {
   return InkWell(
     onTap: onPressed,
 

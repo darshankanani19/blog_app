@@ -22,11 +22,15 @@ class UsersModel {
     "phone": phone,
     "password": password,
   };
-  UsersModel copyWith({String? name, String? email, String? phone, String? password}) =>
-      UsersModel(
-        name: name ?? this.name,
-        email: email ?? this.email,
-        phone: phone ?? this.phone,
-        password: password ?? this.password,
-      );
+  UsersModel copyWith({
+    String? name,
+    String? email,
+    String? phone,
+    String? password,
+  }) => UsersModel(
+    name: name ?? this.name,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    password: password ?? this.password,
+  );
 }

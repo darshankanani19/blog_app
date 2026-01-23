@@ -10,10 +10,9 @@ import 'package:flutter/material.dart';
 
 class RouterApp {
   Route getRoute(RouteSettings settings) {
-
     switch (settings.name) {
       case RouteName.initial:
-        return  MaterialPageRoute(builder: (context) => HomeNavigator());
+        return MaterialPageRoute(builder: (context) => HomeNavigator());
       case RouteName.home:
         return MaterialPageRoute(builder: (context) => HomeNavigator());
       case RouteName.postDetails:

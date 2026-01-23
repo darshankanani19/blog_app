@@ -33,22 +33,25 @@ class LoginScreen extends StatelessWidget {
                             physics: BouncingScrollPhysics(),
                             scrollDirection: Axis.vertical,
                             children: [
-                        
-                              Center(child: Text("Login",style: TextStyle(
-                                color: Colors.blueGrey,
-                                fontSize: 30,
-                                fontWeight: FontWeight.bold,
-                                letterSpacing: 1.2,
-                        
-                              ),)),
-                        
+                              Center(
+                                child: Text(
+                                  "Login",
+                                  style: TextStyle(
+                                    color: Colors.blueGrey,
+                                    fontSize: 30,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1.2,
+                                  ),
+                                ),
+                              ),
+
                               textFieldWidget(
                                 title: "Email",
                                 controller: authProvider.emailController,
                                 hintText: "Enter Email",
                                 validation: AuthProvider.validateEmail,
                                 icon: Icons.email,
-                                autoFocus: true
+                                autoFocus: true,
                               ),
                               SizedBox(height: 10),
                               textFieldWidget(
@@ -60,7 +63,7 @@ class LoginScreen extends StatelessWidget {
                                 validation: AuthProvider.validatePassword,
                               ),
                               SizedBox(height: 8),
-                        
+
                               Center(
                                 child: InkWell(
                                   onTap: () async {
@@ -87,11 +90,12 @@ class LoginScreen extends StatelessWidget {
                                       }
                                     }
                                   },
-                        
+
                                   child: Container(
                                     height: 40,
-                                    
-                                    width: MediaQuery.of(context).size.width * 0.8,
+
+                                    width:
+                                        MediaQuery.of(context).size.width * 0.8,
                                     decoration: BoxDecoration(
                                       color: Colors.grey,
                                       borderRadius: BorderRadius.only(
@@ -103,18 +107,19 @@ class LoginScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                        
-                              SizedBox(
-                                height: 18,
-                              ),
-                        
-                             Align(
-                              alignment: Alignment.bottomCenter,
+
+                              SizedBox(height: 18),
+
+                              Align(
+                                alignment: Alignment.bottomCenter,
                                 child: InkWell(
-                                  onTap: ()  {
-                                    Navigator.pushNamed(context, RouteName.register);
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                      context,
+                                      RouteName.register,
+                                    );
                                   },
-                        
+
                                   child: Container(
                                     height: 40,
                                     width:
@@ -130,7 +135,6 @@ class LoginScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
-                            
                             ],
                           ),
                         ),

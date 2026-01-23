@@ -33,7 +33,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Center(
                 child: CircleAvatar(
                   radius: 50,
-                  child: Text(userProvider.user!.name.substring(0, 1),style: TextStyle(fontSize: 30),),
+                  child: Text(
+                    userProvider.user!.name.substring(0, 1),
+                    style: TextStyle(fontSize: 30),
+                  ),
                 ),
               ),
               SizedBox(height: 32),

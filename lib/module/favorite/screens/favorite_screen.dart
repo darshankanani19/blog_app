@@ -11,13 +11,15 @@ class FavoriteScreen extends StatefulWidget {
 }
 
 class _FavoriteScreenState extends State<FavoriteScreen> {
-
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<PostProvider>(context);
-    
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Favorite Screen"),automaticallyImplyLeading: false,),
+      appBar: AppBar(
+        title: const Text("Favorite Screen"),
+        automaticallyImplyLeading: false,
+      ),
       body: provider.favorites.isEmpty
           ? const Center(child: Text("No Favorite"))
           : Padding(
