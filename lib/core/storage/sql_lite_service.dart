@@ -73,7 +73,6 @@ class DatabaseHelper {
 
   static Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
-      // Create users table if upgrading from version 1
       await db.execute('''
         CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -85,7 +84,6 @@ class DatabaseHelper {
       ''');
     }
     if (oldVersion < 3) {
-      // Ensure users table exists for version 3
       await db.execute('''
         CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
