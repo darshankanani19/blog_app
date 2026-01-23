@@ -50,6 +50,11 @@ class AuthProvider extends ChangeNotifier {
       emailController.text,
       passwordController.text,
     );
+    if (!_isLoggedIn) {
+      isLoading = false;
+      notifyListeners();
+      return;
+    }
     SharedPreferences storage = await SharedPreferences.getInstance();
     await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
@@ -59,8 +64,6 @@ class AuthProvider extends ChangeNotifier {
         passwordController.text,
       )),
     );
-    PostProvider().loadPosts();
-    PostProvider().loadFavorites();
     isLoading = false;
     notifyListeners();
   }
@@ -111,9 +114,6 @@ class AuthProvider extends ChangeNotifier {
         passwordController.text,
       )),
     );
-    await PostProvider().loadPosts();
-    await PostProvider().loadFavorites();
-
     isLoading = false;
     notifyListeners();
   }

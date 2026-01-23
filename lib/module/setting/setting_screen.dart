@@ -36,8 +36,7 @@ class SettingScreen extends StatelessWidget {
               title: "Favorite",
               onTap: () {
                 Provider.of<ScreenProvider>(context, listen: false).changeIndex(1);
-                
-                Navigator.pushNamed(context, RouteName.favorite);
+
               },
             ),
             SizedBox(height: 8),

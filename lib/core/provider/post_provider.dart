@@ -70,7 +70,10 @@ class PostProvider extends ChangeNotifier {
   }
 
   void clearData() {
-    favorites.clear();
+    _posts.clear();
+    _favoriteIds.clear();
+    _comments.clear();
+    _loaded = false;  // Reset the loaded flag so next login will reload posts
     notifyListeners();
   }
 }

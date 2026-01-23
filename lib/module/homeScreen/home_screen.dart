@@ -15,7 +15,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (Provider.of<PostProvider>(context, listen: false).posts.isEmpty) {
+      if (mounted) {
         context.read<PostProvider>().loadPosts();
         context.read<PostProvider>().loadFavorites();
       }
@@ -24,7 +24,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<PostProvider>(context,listen: false);
     return Scaffold(
       appBar: AppBar(
         title: const Text("Home Screen"),
@@ -32,15 +31,13 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Consumer<PostProvider>(
         builder: (context, postProvider, child) {
-          postProvider.loadPosts();
-          postProvider.loadFavorites();
           return postProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
               : postProvider.posts.isEmpty
               ? Center(
                   child: InkWell(
                     onTap: () {
-                      provider.loadPosts();
+                      postProvider.loadPosts();
                     },
                     child: Text("retry"),
                   ),
@@ -64,9 +61,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ? 5
                           : 3),
                     ),
-                    itemCount: provider.posts.length,
+                    itemCount: postProvider.posts.length,
                     itemBuilder: (context, index) {
-                      return PostCard(post: provider.posts[index]);
+                      return PostCard(post: postProvider.posts[index]);
                     },
                   ),
                 );
