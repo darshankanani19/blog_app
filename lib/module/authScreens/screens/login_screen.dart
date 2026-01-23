@@ -56,6 +56,7 @@ class LoginScreen extends StatelessWidget {
                                 controller: authProvider.passwordController,
                                 hintText: "Enter Password",
                                 icon: Icons.password,
+                                secure: true,
                                 validation: AuthProvider.validatePassword,
                               ),
                               SizedBox(height: 8),

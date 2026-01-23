@@ -69,6 +69,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               textFieldWidget(
                                 title: "Password",
                                 icon: Icons.password,
+                                secure: true,
                                 controller: authProvider.passwordController,
                                 hintText: "Enter Password",
                                 validation: AuthProvider.validatePassword,

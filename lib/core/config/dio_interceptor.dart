@@ -16,7 +16,7 @@ class DioInterceptor extends InterceptorsWrapper {
   }
 
   @override
-  void onError(DioError err, ErrorInterceptorHandler handler) {
+  void onError(DioException err, ErrorInterceptorHandler handler) {
     print("Error: ${err.message}");
     handler.next(err);
   }

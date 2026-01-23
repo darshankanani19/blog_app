@@ -59,10 +59,23 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                         width: 250,
                         child: Card(
                           child: ListTile(
-                            title: Text(comments[index].name),
+                            leading: Text(comments[index].id.toString()),
+                            title: Text(
+                              comments[index].name,
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                             subtitle: Text(
                               comments[index].body,
-                              maxLines: 2,
+                              maxLines: 4,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.normal,
+                              ),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),

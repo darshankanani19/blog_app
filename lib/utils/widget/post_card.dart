@@ -32,43 +32,55 @@ class _PostCardState extends State<PostCard> {
             child: Stack(
               alignment: AlignmentDirectional.topStart,
               children: [
-                
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.post.title,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        fontStyle: FontStyle.normal,
-                        color: Colors.black,
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: FlutterLogo(
+                            size: MediaQuery.of(context).size.width * 0.33,
+                          ),
+                        ),
                       ),
-                      overflow: TextOverflow.fade,
-                      maxLines: 1,
-                    ),
-                    SizedBox(height: 8),
-                    Expanded(child: Center(child: FlutterLogo(size: MediaQuery.of(context).size.width*0.33,))),
-                    SizedBox(height: 8),
-                    Text(widget.post.body.toString(),
+                      SizedBox(height: 8),
+                      Text(
+                        widget.post.title,
                         style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal,
-                        fontStyle: FontStyle.normal,
-                        color: Colors.grey,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          fontStyle: FontStyle.normal,
+                          color: Colors.black,
+                        ),
+                        overflow: TextOverflow.fade,
+                        maxLines: 1,
                       ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 2,),
-                  ],
+                      SizedBox(height: 8),
+                      Text(
+                        widget.post.body.toString(),
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal,
+                          fontStyle: FontStyle.normal,
+                          color: Colors.grey,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                      ),
+                    ],
+                  ),
                 ),
-               Padding(
-                 padding: const EdgeInsets.only(),
-                 child: Align(
+                Padding(
+                  padding: const EdgeInsets.only(),
+                  child: Align(
                     alignment: Alignment.topRight,
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        shape: BoxShape.circle
+                        shape: BoxShape.circle,
                       ),
                       child: IconButton(
                         icon: Icon(
@@ -86,10 +98,8 @@ class _PostCardState extends State<PostCard> {
                       ),
                     ),
                   ),
-               ),
-              
-                
-                ],
+                ),
+              ],
             ),
           ),
         ),
