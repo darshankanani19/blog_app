@@ -1,4 +1,5 @@
 import 'package:blog_app/core/model/users_model.dart';
+import 'package:blog_app/core/provider/post_provider.dart';
 import 'package:blog_app/core/storage/sql_lite_service.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -50,7 +51,7 @@ class AuthProvider extends ChangeNotifier {
       passwordController.text,
     );
     SharedPreferences storage = await SharedPreferences.getInstance();
-    await storage.setBool('isLoggedIn', _isLoggedIn);
+    await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
       'userId',
       (await DatabaseHelper.getUser(
@@ -58,7 +59,8 @@ class AuthProvider extends ChangeNotifier {
         passwordController.text,
       )),
     );
-
+    PostProvider().loadPosts();
+    PostProvider().loadFavorites();
     isLoading = false;
     notifyListeners();
   }
@@ -67,9 +69,10 @@ class AuthProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     _isLoggedIn = false;
-    SharedPreferences storage = await SharedPreferences.getInstance();
-    await storage.setBool('isLoggedIn', _isLoggedIn);
-    await storage.remove('userId');
+
+    final storage = await SharedPreferences.getInstance();
+    await storage.clear();
+    PostProvider().clearData();
     isLoading = false;
     notifyListeners();
   }
@@ -100,7 +103,7 @@ class AuthProvider extends ChangeNotifier {
       ),
     );
     _isLoggedIn = true;
-    await storage.setBool('isLoggedIn', _isLoggedIn);
+    await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
       'userId',
       (await DatabaseHelper.getUser(
@@ -108,6 +111,9 @@ class AuthProvider extends ChangeNotifier {
         passwordController.text,
       )),
     );
+    await PostProvider().loadPosts();
+    await PostProvider().loadFavorites();
+
     isLoading = false;
     notifyListeners();
   }

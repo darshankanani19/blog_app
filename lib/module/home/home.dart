@@ -29,10 +29,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Consumer<AuthProvider>(
       builder: (context, authProvider, child) {
-        if (!authProvider.isLoggedIn) {
-          return LoginScreen();
-        }
-        return Scaffold(
+        return authProvider.isLoggedIn ? Scaffold(
           body: Consumer<ScreenProvider>(
             builder: (context, screenProvider, child) {
               return IndexedStack(
@@ -58,8 +55,8 @@ class _HomeState extends State<Home> {
               ),
             ],
           ),
-        );
-      },
+        ):LoginScreen();
+      }
     );
   }
 }
