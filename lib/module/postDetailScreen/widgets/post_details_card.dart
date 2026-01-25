@@ -12,85 +12,150 @@ class PostDetailsCard extends StatefulWidget {
 }
 
 class _PostDetailsCardState extends State<PostDetailsCard> {
-  bool isFav = false;
-  bool isLoading = true;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
   @override
   Widget build(BuildContext context) {
+    final imageUrl = 'https://picsum.photos/seed/${widget.post.id}/600/400';
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isMobile = screenWidth < 600;
+
     return Card(
-      child: SizedBox(
-        height: MediaQuery.of(context).size.height * 0.6,
-        width: MediaQuery.of(context).size.height * 0.6,
-        child: Stack(
-          alignment: AlignmentDirectional.topStart,
+      elevation: 4,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Colors.white, Colors.grey.shade50],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SingleChildScrollView(
-                physics: BouncingScrollPhysics(),
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                  child: SizedBox(
+                    height: isMobile ? 180 : 250,
+                    width: double.infinity,
+                    child: Image.network(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: [
+                                Colors.grey.shade400,
+                                Colors.grey.shade600
+                              ],
+                            ),
+                          ),
+                          child: const Center(
+                            child: Icon(
+                              Icons.broken_image_outlined,
+                              color: Colors.white,
+                              size: 50,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.95),
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Consumer<PostProvider>(
+                      builder: (context, postProvider, _) {
+                        return IconButton(
+                          iconSize: 24,
+                          icon: Icon(
+                            widget.post.isFavorite
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: widget.post.isFavorite
+                                ? Colors.red
+                                : Colors.grey.shade600,
+                          ),
+                          onPressed: () {
+                            postProvider.toggleFavorite(widget.post.id);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.all(isMobile ? 12 : 16),
                 child: Column(
-                  mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       widget.post.title,
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: isMobile ? 16 : 20,
                         fontWeight: FontWeight.bold,
-                        fontStyle: FontStyle.normal,
-                        color: Colors.black,
+                        color: Colors.black87,
+                        height: 1.3,
                       ),
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
                     ),
-                    SizedBox(height: 8),
-                    Center(
-                      child: FlutterLogo(
-                        size: MediaQuery.of(context).size.height * 0.2,
+                    SizedBox(height: isMobile ? 10 : 14),
+                    Expanded(
+                      child: Text(
+                        widget.post.body,
+                        style: TextStyle(
+                          fontSize: isMobile ? 13 : 15,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.grey.shade700,
+                          height: 1.6,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 5,
                       ),
                     ),
-                    SizedBox(height: 8),
-                    Text(
-                      widget.post.body.toString(),
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.normal,
-                        fontStyle: FontStyle.normal,
-                        color: Colors.grey,
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.blueGrey.shade50,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        'Post ID: ${widget.post.id} | User ID: ${widget.post.userId}',
+                        style: TextStyle(
+                          fontSize: isMobile ? 11 : 12,
+                          color: Colors.blueGrey.shade700,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 20, right: 20),
-              child: Align(
-                alignment: Alignment.topRight,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: Icon(
-                      widget.post.isFavorite
-                          ? Icons.favorite
-                          : Icons.favorite_border,
-                      color: widget.post.isFavorite ? Colors.red : null,
-                    ),
-                    onPressed: () {
-                      Provider.of<PostProvider>(
-                        context,
-                        listen: false,
-                      ).toggleFavorite(widget.post.id);
-                    },
-                  ),
                 ),
               ),
             ),

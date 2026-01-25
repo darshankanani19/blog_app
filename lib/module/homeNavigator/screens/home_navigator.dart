@@ -1,32 +1,21 @@
 import 'package:blog_app/core/provider/auth_provider.dart';
 import 'package:blog_app/core/provider/screen_provider.dart';
 import 'package:blog_app/module/authScreens/screens/login_screen.dart';
-import 'package:blog_app/module/favorite/screens/favorite_screen.dart';
+import 'package:blog_app/module/favoriteScreen/screens/favorite_screen.dart';
 import 'package:blog_app/module/homeScreen/screens/home_screen.dart';
 import 'package:blog_app/module/setting/screens/setting_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class HomeNavigator extends StatefulWidget {
+class HomeNavigator extends StatelessWidget {
   const HomeNavigator({super.key});
 
   @override
-  State<HomeNavigator> createState() => _HomeNavigatorState();
-}
-
-class _HomeNavigatorState extends State<HomeNavigator> {
-  int initialIndex = 0;
-  @override
-  void initState() {
-    super.initState();
-
+  Widget build(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AuthProvider>().checkLoginStatus();
     });
-  }
 
-  @override
-  Widget build(BuildContext context) {
     return Consumer<AuthProvider>(
       builder: (context, authProvider, child) {
         return authProvider.isLoggedIn
@@ -35,7 +24,7 @@ class _HomeNavigatorState extends State<HomeNavigator> {
                   builder: (context, screenProvider, child) {
                     return IndexedStack(
                       index: screenProvider.initialIndex,
-                      children: [
+                      children: const [
                         HomeScreen(),
                         FavoriteScreen(),
                         SettingScreen(),

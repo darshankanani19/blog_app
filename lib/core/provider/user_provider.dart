@@ -22,4 +22,9 @@ class UserProvider extends ChangeNotifier {
   Future<UsersModel> getUserIdFromDatabase(String id) async {
     return await DatabaseHelper.getUserIdModel(id);
   }
+
+  void clearUser() {
+    user = null;
+    notifyListeners();
+  }
 }

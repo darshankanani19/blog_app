@@ -4,88 +4,108 @@ import 'package:blog_app/module/postDetailScreen/widgets/post_details_card.dart'
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class PostDetailsScreen extends StatefulWidget {
+class PostDetailsScreen extends StatelessWidget {
   final PostModel post;
 
   const PostDetailsScreen({super.key, required this.post});
 
   @override
-  State<PostDetailsScreen> createState() => _PostDetailsScreenState();
-}
-
-class _PostDetailsScreenState extends State<PostDetailsScreen> {
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      Provider.of<PostProvider>(
-        context,
-        listen: false,
-      ).getComments(widget.post.id);
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final postProvider = Provider.of<PostProvider>(context);
-    final comments = postProvider.comments;
+    return Consumer<PostProvider>(
+      builder: (context, postProvider, child) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          postProvider.getComments(post.id);
+        });
 
-    return Scaffold(
-      appBar: AppBar(title: const Text("Post Details")),
-      body: postProvider.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.all(12),
-              children: [
-                Card(child: PostDetailsCard(post: widget.post)),
+        final comments = postProvider.comments;
 
-                const SizedBox(height: 16),
-
-                const Text(
-                  "Comments",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-
-                const SizedBox(height: 10),
-
-                SizedBox(
-                  height: 150,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: comments.length,
-                    itemBuilder: (context, index) {
-                      return SizedBox(
-                        width: 250,
+        return Scaffold(
+          appBar: AppBar(title: const Text("Post Details")),
+          body: postProvider.isLoading
+              ? const Center(child: CircularProgressIndicator())
+              : SingleChildScrollView(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.5,
                         child: Card(
-                          child: ListTile(
-                            leading: Text(comments[index].id.toString()),
-                            title: Text(
-                              comments[index].name,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Text(
-                              comments[index].body,
-                              maxLines: 4,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.normal,
-                              ),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
+                          child: PostDetailsCard(post: post),
                         ),
-                      );
-                    },
+                      ),
+                      const SizedBox(height: 16),
+                      const Text(
+                        "Comments",
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 10),
+                      SizedBox(
+                        height: 150,
+                        child: comments.isEmpty
+                            ? Center(
+                                child: Text(
+                                  'No comments',
+                                  style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              )
+                            : ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: comments.length,
+                              itemBuilder: (context, index) {
+                                return SizedBox(
+                                  width: 250,
+                                  child: Card(
+                                    margin: const EdgeInsets.symmetric(horizontal: 4),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'ID: ${comments[index].id}',
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            comments[index].name,
+                                            style: const TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Expanded(
+                                            child: Text(
+                                              comments[index].body,
+                                              style: const TextStyle(
+                                                fontSize: 11,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
+                                              maxLines: 3,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
+          );
+      },
     );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:blog_app/core/model/post_model.dart';
 import 'package:blog_app/module/authScreens/screens/login_screen.dart';
 import 'package:blog_app/module/authScreens/screens/register_screen.dart';
-import 'package:blog_app/module/favorite/screens/favorite_screen.dart';
+import 'package:blog_app/module/favoriteScreen/screens/favorite_screen.dart';
 import 'package:blog_app/module/homeNavigator/screens/home_navigator.dart';
 import 'package:blog_app/module/postDetailScreen/screens/post_details_screen.dart';
 import 'package:blog_app/module/profileScreen/screens/profile_screen.dart';

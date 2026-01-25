@@ -3,27 +3,16 @@ import 'package:blog_app/utils/widget/post_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<PostProvider>().loadPosts();
-        context.read<PostProvider>().loadFavorites();
-      }
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<PostProvider>().loadPosts();
+      context.read<PostProvider>().loadFavorites();
+    });
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Home Screen"),
@@ -63,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     itemCount: postProvider.posts.length,
                     itemBuilder: (context, index) {
-                      return PostCard(post: postProvider.posts[index]);
+                      return PostCardWidget(post: postProvider.posts[index]);
                     },
                   ),
                 );

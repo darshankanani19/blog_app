@@ -13,31 +13,34 @@ class AuthProvider extends ChangeNotifier {
   TextEditingController nameController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
 
-  static String? validateEmail(String email) {
+  static String? validateEmail(String? email) {
+    if (email == null || email.isEmpty) {
+      return "Email is required";
+    }
     if (!RegExp(
-      r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+      r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]+",
     ).hasMatch(email)) {
       return "Invalid email";
     }
     return null;
   }
 
-  static String? validatePassword(String password) {
-    if (!(password.length >= 8)) {
+  static String? validatePassword(String? password) {
+    if (password == null || password.length < 8) {
       return "Password must be at least 8 characters";
     }
     return null;
   }
 
-  static String? validateName(String name) {
-    if (!name.isNotEmpty) {
+  static String? validateName(String? name) {
+    if (name == null || name.isEmpty) {
       return "Name is required";
     }
     return null;
   }
 
-  static String? validatePhone(String phone) {
-    if (!RegExp(r'^\d{10}$').hasMatch(phone)) {
+  static String? validatePhone(String? phone) {
+    if (phone == null || !RegExp(r'^\d{10}$').hasMatch(phone)) {
       return "Invalid phone number";
     }
     return null;
@@ -69,18 +72,14 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> logout() async {
-    isLoading = true;
-    notifyListeners();
     _isLoggedIn = false;
-
-    final storage = await SharedPreferences.getInstance();
-    await storage.clear();
-    PostProvider().clearData();
-    isLoading = false;
     emailController.clear();
     passwordController.clear();
     nameController.clear();
     phoneController.clear();
+    final storage = await SharedPreferences.getInstance();
+    await storage.clear();
+    PostProvider().clearData();
     notifyListeners();
   }
 

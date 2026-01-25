@@ -21,7 +21,7 @@ class SettingScreen extends StatelessWidget {
         child: ListView(
           children: [
             SizedBox(height: 36),
-            SettingMenuCard(
+            SettingMenuCardWidget(
               icon: Icons.person,
               title: "Profile",
               onTap: () {
@@ -31,7 +31,7 @@ class SettingScreen extends StatelessWidget {
             ),
             SizedBox(height: 8),
 
-            SettingMenuCard(
+            SettingMenuCardWidget(
               icon: Icons.favorite,
               title: "Favorite",
               onTap: () {
@@ -43,12 +43,11 @@ class SettingScreen extends StatelessWidget {
             ),
             SizedBox(height: 8),
 
-            SettingMenuCard(
+            SettingMenuCardWidget(
               icon: Icons.logout,
               title: "Logout",
-              onTap: () async {
-                Navigator.popUntil(context, (route) => route.isFirst);
-                await context.read<AuthProvider>().logout();
+              onTap: () {
+                context.read<AuthProvider>().logout();
               },
             ),
           ],

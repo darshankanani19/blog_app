@@ -3,40 +3,33 @@ import 'package:blog_app/utils/widget/post_card.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class FavoriteScreen extends StatefulWidget {
+class FavoriteScreen extends StatelessWidget {
   const FavoriteScreen({super.key});
 
   @override
-  State<FavoriteScreen> createState() => _FavoriteScreenState();
-}
-
-class _FavoriteScreenState extends State<FavoriteScreen> {
-  @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<PostProvider>(context);
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Favorite Screen"),
-        automaticallyImplyLeading: false,
-      ),
-      body: provider.favorites.isEmpty
-          ? const Center(child: Text("No Favorite"))
-          : Padding(
-              padding: const EdgeInsets.only(top: 8.0, left: 16.0, right: 16.0),
-              child: SizedBox(
+    return Consumer<PostProvider>(
+      builder: (context, provider, child) {
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text("Favorite Screen"),
+            actions: [
+              Text(
+                "Total Posts : ${provider.favorites.length.toString()}",
+              ),
+              const SizedBox(width: 8),
+            ],
+            automaticallyImplyLeading: false,
+          ),
+          body: provider.favorites.isEmpty
+              ? const Center(child: Text("No Favorite"))
+              : SizedBox(
                 height: MediaQuery.of(context).size.height,
                 width: MediaQuery.of(context).size.width,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      height: 20,
-                      child: Text(
-                        "Total Favorite Posts : ${provider.favorites.length.toString()}",
-                      ),
-                    ),
                     Expanded(
                       child: GridView.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -49,17 +42,18 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                               ? 5
                               : 3),
                         ),
-
+              
                         itemCount: provider.favorites.length,
                         itemBuilder: (context, index) {
-                          return PostCard(post: provider.favorites[index]);
+                          return PostCardWidget(post: provider.favorites[index]);
                         },
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
+        );
+      },
     );
   }
 }

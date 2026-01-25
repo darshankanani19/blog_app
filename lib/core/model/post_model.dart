@@ -12,11 +12,12 @@ class PostModel {
     required this.body,
     this.isFavorite = false,
   });
+
   factory PostModel.fromJson(Map<String, dynamic> json) => PostModel(
-    userId: json["userId"],
-    id: json["id"],
-    title: json["title"],
-    body: json["body"],
+    userId: json["userId"] ?? 0,
+    id: json["id"] ?? 0,
+    title: json["title"] ?? '',
+    body: json["body"] ?? '',
   );
 
   Map<String, dynamic> toJson() => {

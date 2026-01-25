@@ -6,6 +6,7 @@ import 'package:blog_app/core/model/post_model.dart';
 
 class PostProvider extends ChangeNotifier {
   List<PostCommentModel> _comments = [];
+  int? _currentCommentPostId;
 
   List<PostCommentModel> get comments => _comments;
 
@@ -60,10 +61,13 @@ class PostProvider extends ChangeNotifier {
   }
 
   Future<void> getComments(int postId) async {
+    if (_currentCommentPostId == postId) return;
+    
     isLoading = true;
     notifyListeners();
 
     _comments = await PostService().getComments(postId);
+    _currentCommentPostId = postId;
 
     isLoading = false;
     notifyListeners();
@@ -73,6 +77,7 @@ class PostProvider extends ChangeNotifier {
     _posts.clear();
     _favoriteIds.clear();
     _comments.clear();
+    _currentCommentPostId = null;
     _loaded = false;
     notifyListeners();
   }

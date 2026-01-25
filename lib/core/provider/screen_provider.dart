@@ -6,4 +6,9 @@ class ScreenProvider extends ChangeNotifier {
     initialIndex = index;
     notifyListeners();
   }
+
+  void resetIndex() {
+    initialIndex = 0;
+    notifyListeners();
+  }
 }
