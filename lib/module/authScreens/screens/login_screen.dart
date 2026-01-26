@@ -44,7 +44,7 @@ class LoginScreen extends StatelessWidget {
                         Container(
                           padding: EdgeInsets.all(isMobile ? 16 : 20),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white.withAlpha((0.95 * 255).toInt()),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -67,7 +67,7 @@ class LoginScreen extends StatelessWidget {
                           'Login to your account',
                           style: TextStyle(
                             fontSize: subtitleSize,
-                            color: Colors.white.withOpacity(0.8),
+                            color: Colors.white.withAlpha((0.8 * 255).toInt()),
                           ),
                         ),
                         SizedBox(height: isMobile ? 24 : 32),
@@ -83,7 +83,7 @@ class LoginScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withAlpha((0.1 * 255).toInt()),
                                 blurRadius: 20,
                                 offset: const Offset(0, 10),
                               ),

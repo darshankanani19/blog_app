@@ -80,11 +80,11 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                     right: 6,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.95),
+                        color: Colors.white.withAlpha((0.95 * 255).toInt()),
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: Colors.black.withAlpha((0.1 * 255).toInt()),
                             blurRadius: 8,
                             offset: const Offset(0, 2),
                           ),
@@ -104,7 +104,18 @@ class _PostCardWidgetState extends State<PostCardWidget> {
                                   : Colors.grey.shade600,
                             ),
                             onPressed: () {
+                              ScaffoldMessenger.of(context).clearSnackBars();
+                              SnackBar snackBar = SnackBar(
+                                content: Text(
+
+                                  widget.post.isFavorite
+                                      ? 'Removed from favorites'
+                                      : 'Added to favorites',
+                                ),
+                                duration: const Duration(seconds: 1),
+                              );
                               postProvider.toggleFavorite(widget.post.id);
+                              ScaffoldMessenger.of(context).showSnackBar(snackBar);
                             },
                           );
                         },

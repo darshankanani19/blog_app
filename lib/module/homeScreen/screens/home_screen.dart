@@ -28,7 +28,10 @@ class HomeScreen extends StatelessWidget {
                     onTap: () {
                       postProvider.loadPosts();
                     },
-                    child: Text("retry"),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text("retry"),
+                    ),
                   ),
                 )
               : RefreshIndicator(

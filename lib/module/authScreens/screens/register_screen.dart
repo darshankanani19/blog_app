@@ -44,7 +44,7 @@ class RegisterScreen extends StatelessWidget {
                         Container(
                           padding: EdgeInsets.all(isMobile ? 16 : 20),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.95),
+                            color: Colors.white.withAlpha((0.95 * 255).toInt()),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -67,7 +67,7 @@ class RegisterScreen extends StatelessWidget {
                           'Join us today',
                           style: TextStyle(
                             fontSize: subtitleSize,
-                            color: Colors.white.withOpacity(0.8),
+                            color: Colors.white.withAlpha((0.8 * 255).toInt()),
                           ),
                         ),
                         SizedBox(height: isMobile ? 24 : 32),
@@ -83,104 +83,112 @@ class RegisterScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.1),
+                                  color: Colors.black.withAlpha(
+                                    (0.1 * 255).toInt(),
+                                  ),
                                   blurRadius: 20,
                                   offset: const Offset(0, 10),
                                 ),
                               ],
                             ),
-                            child: Form(
-                              key: formKey,
-                              child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  AuthTextFieldWidget(
-                                    title: 'Full Name',
-                                    controller: authProvider.nameController,
-                                    hintText: 'Enter your full name',
-                                    validator: AuthProvider.validateName,
-                                    icon: Icons.person_outline,
-                                    autoFocus: true,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  AuthTextFieldWidget(
-                                    title: 'Email',
-                                    controller: authProvider.emailController,
-                                    hintText: 'Enter your email',
-                                    validator: AuthProvider.validateEmail,
-                                    icon: Icons.email_outlined,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  AuthTextFieldWidget(
-                                    title: 'Password',
-                                    controller: authProvider.passwordController,
-                                    hintText: 'Enter your password',
-                                    validator: AuthProvider.validatePassword,
-                                    icon: Icons.lock_outline,
-                                    isPassword: true,
-                                  ),
-                                  const SizedBox(height: 16),
-                                  AuthTextFieldWidget(
-                                    title: 'Phone',
-                                    controller: authProvider.phoneController,
-                                    hintText: 'Enter your phone number',
-                                    validator: AuthProvider.validatePhone,
-                                    icon: Icons.phone_outlined,
-                                    keyboardType: TextInputType.phone,
-                                  ),
-                                  const SizedBox(height: 24),
-                                  SizedBox(
-                                    width: double.infinity,
-                                    child: ElevatedButton(
-                                      onPressed: () async {
-                                        if (formKey.currentState!.validate()) {
-                                          await authProvider.register();
-                                          if (authProvider.isLoggedIn) {
-                                            Navigator.pushNamedAndRemoveUntil(
-                                              context,
-                                              RouteName.home,
-                                              (route) => false,
-                                            );
-                                          } else {
-                                            ScaffoldMessenger.of(
-                                              context,
-                                            ).clearSnackBars();
-                                            ScaffoldMessenger.of(
-                                              context,
-                                            ).showSnackBar(
-                                              const SnackBar(
-                                                content: Text(
-                                                  'Registration failed. Please check your details.',
+
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.vertical,
+                              child: Form(
+                                key: formKey,
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    AuthTextFieldWidget(
+                                      title: 'Full Name',
+                                      controller: authProvider.nameController,
+                                      hintText: 'Enter your full name',
+                                      validator: AuthProvider.validateName,
+                                      icon: Icons.person_outline,
+                                      autoFocus: true,
+                                    ),
+                                    const SizedBox(height: 16),
+                                    AuthTextFieldWidget(
+                                      title: 'Email',
+                                      controller: authProvider.emailController,
+                                      hintText: 'Enter your email',
+                                      validator: AuthProvider.validateEmail,
+                                      icon: Icons.email_outlined,
+                                    ),
+                                    const SizedBox(height: 16),
+                                    AuthTextFieldWidget(
+                                      title: 'Password',
+                                      controller:
+                                          authProvider.passwordController,
+                                      hintText: 'Enter your password',
+                                      validator: AuthProvider.validatePassword,
+                                      icon: Icons.lock_outline,
+                                      isPassword: true,
+                                    ),
+                                    const SizedBox(height: 16),
+                                    AuthTextFieldWidget(
+                                      title: 'Phone',
+                                      controller: authProvider.phoneController,
+                                      hintText: 'Enter your phone number',
+                                      validator: AuthProvider.validatePhone,
+                                      icon: Icons.phone_outlined,
+                                      keyboardType: TextInputType.phone,
+                                    ),
+                                    const SizedBox(height: 24),
+                                    SizedBox(
+                                      width: double.infinity,
+                                      child: ElevatedButton(
+                                        onPressed: () async {
+                                          if (formKey.currentState!
+                                              .validate()) {
+                                            await authProvider.register();
+                                            if (authProvider.isLoggedIn) {
+                                              Navigator.pushNamedAndRemoveUntil(
+                                                context,
+                                                RouteName.home,
+                                                (route) => false,
+                                              );
+                                            } else {
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).clearSnackBars();
+                                              ScaffoldMessenger.of(
+                                                context,
+                                              ).showSnackBar(
+                                                const SnackBar(
+                                                  content: Text(
+                                                    'Registration failed. Please check your details.',
+                                                  ),
+                                                  backgroundColor: Colors.red,
                                                 ),
-                                                backgroundColor: Colors.red,
-                                              ),
-                                            );
+                                              );
+                                            }
                                           }
-                                        }
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            Colors.blueGrey.shade700,
-                                        padding: EdgeInsets.symmetric(
-                                          vertical: isMobile ? 12 : 14,
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              Colors.blueGrey.shade700,
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: isMobile ? 12 : 14,
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
                                         ),
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
+                                        child: Text(
+                                          'Register',
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: isMobile ? 14 : 16,
+                                            fontWeight: FontWeight.bold,
                                           ),
                                         ),
                                       ),
-                                      child: Text(
-                                        'Register',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: isMobile ? 14 : 16,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),
