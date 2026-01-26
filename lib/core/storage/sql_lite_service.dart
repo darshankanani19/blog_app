@@ -64,7 +64,7 @@ class DatabaseHelper {
       CREATE TABLE users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
-        email TEXT,
+        email TEXT UNIQUE,
         phone TEXT,
         password TEXT
       )
@@ -81,7 +81,7 @@ class DatabaseHelper {
         CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           name TEXT,
-          email TEXT,
+          email TEXT UNIQUE,
           phone TEXT,
           password TEXT
         );
@@ -92,7 +92,7 @@ class DatabaseHelper {
         CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           name TEXT,
-          email TEXT,
+          email TEXT UNIQUE,
           phone TEXT,
           password TEXT
         );

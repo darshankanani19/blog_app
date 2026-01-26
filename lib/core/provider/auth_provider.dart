@@ -100,14 +100,21 @@ class AuthProvider extends ChangeNotifier {
     isLoading = true;
     notifyListeners();
     SharedPreferences storage = await SharedPreferences.getInstance();
-    await DatabaseHelper.insertUser(
-      UsersModel(
-        name: nameController.text,
-        email: emailController.text,
-        phone: phoneController.text,
-        password: passwordController.text,
-      ),
-    );
+    try {
+      await DatabaseHelper.insertUser(
+        UsersModel(
+          name: nameController.text,
+          email: emailController.text,
+          phone: phoneController.text,
+          password: passwordController.text,
+        ),
+      );
+    } catch (e) {
+      isLoading = false;
+      print(e);
+      notifyListeners();
+      return;
+    }
     _isLoggedIn = true;
     await storage.setBool('isLoggedIn', isLoggedIn);
     await storage.setInt(
