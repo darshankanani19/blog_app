@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class SettingMenuCardWidget extends StatelessWidget {
+class SettingMenuCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final VoidCallback onTap;
 
-  const SettingMenuCardWidget({
+  const SettingMenuCard({
     super.key,
     required this.icon,
     required this.title,

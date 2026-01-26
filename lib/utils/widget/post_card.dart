@@ -4,15 +4,15 @@ import 'package:blog_app/utils/string/route_name.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class PostCardWidget extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final PostModel post;
-  const PostCardWidget({super.key, required this.post});
+  const PostCard({super.key, required this.post});
 
   @override
-  State<PostCardWidget> createState() => _PostCardWidgetState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _PostCardWidgetState extends State<PostCardWidget> {
+class _PostCardState extends State<PostCard> {
   @override
   Widget build(BuildContext context) {
     final imageUrl = 'https://picsum.photos/seed/${widget.post.id}/600/400';

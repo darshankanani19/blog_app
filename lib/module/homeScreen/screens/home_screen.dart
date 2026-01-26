@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     itemCount: postProvider.posts.length,
                     itemBuilder: (context, index) {
-                      return PostCardWidget(post: postProvider.posts[index]);
+                      return PostCard(post: postProvider.posts[index]);
                     },
                   ),
                 );

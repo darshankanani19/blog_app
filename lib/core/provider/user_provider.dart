@@ -23,8 +23,4 @@ class UserProvider extends ChangeNotifier {
     return await DatabaseHelper.getUserIdModel(id);
   }
 
-  void clearUser() {
-    user = null;
-    notifyListeners();
-  }
 }

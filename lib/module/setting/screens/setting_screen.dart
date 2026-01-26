@@ -21,7 +21,7 @@ class SettingScreen extends StatelessWidget {
         child: ListView(
           children: [
             SizedBox(height: 36),
-            SettingMenuCardWidget(
+            SettingMenuCard(
               icon: Icons.person,
               title: "Profile",
               onTap: () {
@@ -31,7 +31,7 @@ class SettingScreen extends StatelessWidget {
             ),
             SizedBox(height: 8),
 
-            SettingMenuCardWidget(
+            SettingMenuCard(
               icon: Icons.favorite,
               title: "Favorite",
               onTap: () {
@@ -43,7 +43,7 @@ class SettingScreen extends StatelessWidget {
             ),
             SizedBox(height: 8),
 
-            SettingMenuCardWidget(
+            SettingMenuCard(
               icon: Icons.logout,
               title: "Logout",
               onTap: () {

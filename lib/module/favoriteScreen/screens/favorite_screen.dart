@@ -45,7 +45,7 @@ class FavoriteScreen extends StatelessWidget {
               
                         itemCount: provider.favorites.length,
                         itemBuilder: (context, index) {
-                          return PostCardWidget(post: provider.favorites[index]);
+                          return PostCard(post: provider.favorites[index]);
                         },
                       ),
                     ),
