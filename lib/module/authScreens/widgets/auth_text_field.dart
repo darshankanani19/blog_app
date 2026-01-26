@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class AuthTextFieldWidget extends StatelessWidget {
+class AuthTextField extends StatelessWidget {
   final String title;
   final TextEditingController controller;
   final String hintText;
@@ -11,7 +11,7 @@ class AuthTextFieldWidget extends StatelessWidget {
   final TextInputType keyboardType;
   final ValueNotifier<bool> _obscureText = ValueNotifier(true);
 
-  AuthTextFieldWidget({
+  AuthTextField({
     super.key,
     required this.title,
     required this.controller,

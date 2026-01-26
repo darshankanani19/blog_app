@@ -94,7 +94,7 @@ class LoginScreen extends StatelessWidget {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                AuthTextFieldWidget(
+                                AuthTextField(
                                   title: 'Email',
                                   controller: authProvider.emailController,
                                   hintText: 'Enter your email',
@@ -102,7 +102,7 @@ class LoginScreen extends StatelessWidget {
                                   icon: Icons.email_outlined,
                                 ),
                                 const SizedBox(height: 16),
-                                AuthTextFieldWidget(
+                                AuthTextField(
                                   title: 'Password',
                                   controller: authProvider.passwordController,
                                   hintText: 'Enter your password',

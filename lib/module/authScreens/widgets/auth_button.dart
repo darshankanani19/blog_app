@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class AuthButtonWidget extends StatelessWidget {
+class AuthButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final String text;
 
-  const AuthButtonWidget({
+  const AuthButton({
     super.key,
     required this.onPressed,
     required this.text,

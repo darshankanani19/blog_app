@@ -99,7 +99,7 @@ class RegisterScreen extends StatelessWidget {
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    AuthTextFieldWidget(
+                                    AuthTextField(
                                       title: 'Full Name',
                                       controller: authProvider.nameController,
                                       hintText: 'Enter your full name',
@@ -108,7 +108,7 @@ class RegisterScreen extends StatelessWidget {
                                       autoFocus: true,
                                     ),
                                     const SizedBox(height: 16),
-                                    AuthTextFieldWidget(
+                                    AuthTextField(
                                       title: 'Email',
                                       controller: authProvider.emailController,
                                       hintText: 'Enter your email',
@@ -116,7 +116,7 @@ class RegisterScreen extends StatelessWidget {
                                       icon: Icons.email_outlined,
                                     ),
                                     const SizedBox(height: 16),
-                                    AuthTextFieldWidget(
+                                    AuthTextField(
                                       title: 'Password',
                                       controller:
                                           authProvider.passwordController,
@@ -126,7 +126,7 @@ class RegisterScreen extends StatelessWidget {
                                       isPassword: true,
                                     ),
                                     const SizedBox(height: 16),
-                                    AuthTextFieldWidget(
+                                    AuthTextField(
                                       title: 'Phone',
                                       controller: authProvider.phoneController,
                                       hintText: 'Enter your phone number',
